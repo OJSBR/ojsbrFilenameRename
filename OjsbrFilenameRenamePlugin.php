@@ -67,7 +67,11 @@ class OjsbrFilenameRenamePlugin extends GenericPlugin
 
         // Called by PKPFileService::download() right before the headers are
         // sent: Hook::call('File::download', [$file, &$filename, $inline]).
-        Hook::add('File::download', $this->renameOnDownload(...));
+        // SEQUENCE_CORE: run before plugins that send the file themselves in this
+        // same hook and stop the chain (ojsbrFileDelivery hands the file to the web
+        // server or to the bucket and aborts). At the normal sequence they ran first
+        // and the file went out with its original name.
+        Hook::add('File::download', $this->renameOnDownload(...), Hook::SEQUENCE_CORE);
 
         return $success;
     }

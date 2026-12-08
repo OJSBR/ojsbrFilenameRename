@@ -2,4 +2,4 @@
 
 set -e
 
-npx cypress run  --headless --browser chrome  --config '{"specPattern":["plugins/generic/ojsbrFilenameRename/cypress/tests/functional/*.cy.js"]}'
+npx cypress run  --headless --browser electron  --config '{"specPattern":["plugins/generic/ojsbrFilenameRename/cypress/tests/functional/*.cy.js"]}'
